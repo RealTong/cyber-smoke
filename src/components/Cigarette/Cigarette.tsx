@@ -7,6 +7,7 @@ interface Props {
   brand: Brand;
   state: SmokingState;
   wrapperRef?: RefObject<HTMLDivElement | null>;
+  emberAnchorRef?: RefObject<HTMLDivElement | null>;
   onPointerDown: () => void;
   onPointerUp: () => void;
   onPointerLeave: () => void;
@@ -21,6 +22,7 @@ export function Cigarette({
   brand,
   state,
   wrapperRef,
+  emberAnchorRef,
   onPointerDown,
   onPointerUp,
   onPointerLeave,
@@ -44,7 +46,7 @@ export function Cigarette({
       onPointerLeave={onPointerLeave}
       onClick={onClick}
     >
-      {/* 烟灰：跟随烟体顶部，宽度与烟体一致 */}
+      {/* 烟灰 */}
       {ashLength > 0 && (
         <div
           className={`ash ${state.isAshFalling ? "falling" : ""}`}
@@ -52,7 +54,7 @@ export function Cigarette({
         />
       )}
 
-      {/* 火星：容器顶部正上方 */}
+      {/* 火星 */}
       {isSmoking && (
         <div className="ember">
           <div className="ember-core" />
@@ -60,7 +62,7 @@ export function Cigarette({
         </div>
       )}
 
-      {/* 烟体 */}
+      {/* 烟体：锚点在顶部内侧 */}
       {bodyHeight > 0 && (
         <div
           className="cigarette-body"
@@ -69,7 +71,20 @@ export function Cigarette({
             height: bodyHeight,
             bottom: bodyBottom,
           }}
-        />
+        >
+          {/* 锚点：烟体顶端，用于定位火焰和烟雾 */}
+          <div
+            ref={emberAnchorRef}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 1,
+              pointerEvents: "none",
+            }}
+          />
+        </div>
       )}
 
       {/* 烟嘴品牌图片 */}
