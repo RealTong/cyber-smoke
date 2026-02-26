@@ -1,0 +1,98 @@
+.box-trigger {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+  z-index: 100;
+}
+.box-trigger:hover { background: rgba(255,255,255,0.15); }
+.box-trigger-icon { font-size: 20px; }
+
+.box-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+
+.box-panel {
+  background: #1e1610;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px 20px 0 0;
+  padding: 24px;
+  width: min(520px, 95vw);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ccc;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.box-header button {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.brand-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  border-top: 3px solid var(--band-color);
+}
+.brand-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+.brand-card.active { border-color: var(--band-color); background: rgba(255,255,255,0.1); }
+
+.brand-card-preview {
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.brand-card-preview img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+}
+
+.brand-card-name {
+  color: #eee;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.brand-card-desc {
+  color: #777;
+  font-size: 11px;
+}
