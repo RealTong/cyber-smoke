@@ -17,7 +17,13 @@
   z-index: 100;
 }
 .box-trigger:hover { background: rgba(255,255,255,0.15); }
-.box-trigger-icon { font-size: 20px; }
+
+.box-trigger-img {
+  width: 24px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+}
 
 .box-overlay {
   position: fixed;
@@ -79,11 +85,14 @@
 .brand-card-preview {
   overflow: hidden;
   margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
 }
 .brand-card-preview img {
-  width: 100%;
-  max-width: 120px;
-  height: auto;
+  width: 52px;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
 .brand-card-name {

@@ -6,26 +6,52 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
 }
 
 .cigarette-stage {
-  position: relative;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.hint {
+.hint-btn {
   position: fixed;
-  bottom: 100px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255,255,255,0.3);
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 100;
+  transition: background 0.2s;
+}
+.hint-btn:hover { background: rgba(255,255,255,0.2); }
+
+.hint-popup {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  background: rgba(20,12,4,0.92);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 12px 16px;
+  z-index: 100;
+  cursor: pointer;
+}
+.hint-popup p {
+  color: rgba(255,255,255,0.6);
   font-size: 13px;
-  letter-spacing: 0.1em;
-  pointer-events: none;
-  z-index: 50;
+  line-height: 1.8;
+  white-space: nowrap;
 }

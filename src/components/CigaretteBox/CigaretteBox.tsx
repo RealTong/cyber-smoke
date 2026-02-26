@@ -17,7 +17,7 @@ export function CigaretteBox({ currentBrand, onSelect }: Props) {
         onClick={() => setOpen(o => !o)}
         title="切换品牌"
       >
-        <span className="box-trigger-icon">🚬</span>
+        <img src={currentBrand.yanheImg} alt={currentBrand.name} className="box-trigger-img" />
         <span className="box-trigger-label">{currentBrand.name}</span>
       </button>
 
@@ -40,7 +40,7 @@ export function CigaretteBox({ currentBrand, onSelect }: Props) {
                   }}
                 >
                   <div className="brand-card-preview">
-                    <img src={brand.svgPath} alt={brand.name} />
+                    <img src={brand.yanheImg} alt={brand.name} />
                   </div>
                   <div className="brand-card-name">{brand.name}</div>
                   <div className="brand-card-desc">{brand.description}</div>

@@ -9,12 +9,13 @@ import './App.css'
 
 function App() {
   const [brand, setBrand] = useState<Brand>(BRANDS[0])
+  const [hintOpen, setHintOpen] = useState(false)
   const { state, startSmoking, stopSmoking, flickAsh } = useSmoking()
   const { startSound, stopSound } = useSmokingSound()
   const cigaretteRef = useRef<HTMLDivElement>(null)
   const [emberPos, setEmberPos] = useState(() => ({
     x: window.innerWidth / 2,
-    y: window.innerHeight / 2,
+    y: window.innerHeight - 200,
   }))
 
   const handlePointerDown = useCallback(() => {
@@ -22,7 +23,7 @@ function App() {
     startSound()
     if (cigaretteRef.current) {
       const rect = cigaretteRef.current.getBoundingClientRect()
-      setEmberPos({ x: rect.left + 10, y: rect.top + rect.height / 2 })
+      setEmberPos({ x: rect.left + rect.width / 2, y: rect.top })
     }
   }, [startSmoking, startSound])
 
@@ -47,10 +48,11 @@ function App() {
         originY={emberPos.y}
       />
 
-      <div ref={cigaretteRef} className="cigarette-stage">
+      <div className="cigarette-stage">
         <Cigarette
           brand={brand}
           state={state}
+          wrapperRef={cigaretteRef}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
@@ -58,9 +60,14 @@ function App() {
         />
       </div>
 
-      <p className="hint">
-        {state.isSmoking ? '正在抽...' : '长按抽烟 · 点击弹灰'}
-      </p>
+      <button className="hint-btn" onClick={() => setHintOpen(o => !o)}>?</button>
+      {hintOpen && (
+        <div className="hint-popup" onClick={() => setHintOpen(false)}>
+          <p>长按香烟开始抽烟</p>
+          <p>点击香烟弹烟灰</p>
+          <p>右下角切换品牌</p>
+        </div>
+      )}
 
       <CigaretteBox currentBrand={brand} onSelect={handleBrandChange} />
     </div>

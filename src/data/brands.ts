@@ -1,80 +1,88 @@
+import zhonghuaYanhe from "../assets/yanhe/中华.png";
+import zhonghuaYanzui from "../assets/yanzui/中华.png";
+import furongYanhe from "../assets/yanhe/芙蓉王.png";
+import furongYanzui from "../assets/yanzui/芙蓉王.png";
+import huangheluYanhe from "../assets/yanhe/黄鹤楼.png";
+import huangheluYanzui from "../assets/yanzui/黄鹤楼.png";
+import yunyaYanhe from "../assets/yanhe/云烟.png";
+import yunyaYanzui from "../assets/yanzui/云烟.png";
+import hongtashanYanhe from "../assets/yanhe/红塔山.png";
+import hongtashanYanzui from "../assets/yanzui/红塔山.png";
+import chunjingYanhe from "../assets/yanhe/纯境.png";
+import chunjingYanzui from "../assets/yanzui/纯境.png";
+
 export interface Brand {
-  id: string
-  name: string
-  svgPath: string
-  filterColor: string
-  bodyColor: string
-  bandColor: string
-  bandText: string
-  bandTextColor: string
-  description: string
+  id: string;
+  name: string;
+  yanheImg: string;
+  yanzuiImg: string;
+  bandColor: string;
+  description: string;
+  // 图片顶部透明区占图片高度的比例，调大烟体往下移，调小往上移
+  imgTransparentRatio: number;
+  // 烟管白色部分宽度占 IMG_WIDTH(52px) 的比例，调大烟体变宽
+  imgBodyWidthRatio: number;
 }
 
 export const BRANDS: Brand[] = [
   {
-    id: 'zhonghua',
-    name: '中华',
-    svgPath: '/cigarettes/zhonghua.svg',
-    filterColor: '#C8860A',
-    bodyColor: '#F5F0E8',
-    bandColor: '#D4001A',
-    bandText: '中华',
-    bandTextColor: '#FFD700',
-    description: '上海烟草 · 经典红色',
+    id: "zhonghua",
+    name: "中华",
+    yanheImg: zhonghuaYanhe,
+    yanzuiImg: zhonghuaYanzui,
+    bandColor: "#D4001A",
+    description: "上海烟草 · 经典红色",
+    imgTransparentRatio: 0.44,
+    imgBodyWidthRatio: 0.52,
   },
   {
-    id: 'liqun',
-    name: '利群',
-    svgPath: '/cigarettes/liqun.svg',
-    filterColor: '#B87333',
-    bodyColor: '#FAFAF5',
-    bandColor: '#1B4F8A',
-    bandText: '利群',
-    bandTextColor: '#FFFFFF',
-    description: '杭州烟草 · 典雅蓝色',
+    id: "furong",
+    name: "芙蓉王",
+    yanheImg: furongYanhe,
+    yanzuiImg: furongYanzui,
+    bandColor: "#8B0000",
+    description: "湖南烟草 · 尊贵暗红",
+    imgTransparentRatio: 0.54,
+    imgBodyWidthRatio: 0.52,
   },
   {
-    id: 'furong',
-    name: '芙蓉王',
-    svgPath: '/cigarettes/furong.svg',
-    filterColor: '#A0522D',
-    bodyColor: '#F8F4EE',
-    bandColor: '#8B0000',
-    bandText: '芙蓉王',
-    bandTextColor: '#FFD700',
-    description: '湖南烟草 · 尊贵暗红',
+    id: "huanghelu",
+    name: "黄鹤楼",
+    yanheImg: huangheluYanhe,
+    yanzuiImg: huangheluYanzui,
+    bandColor: "#8B4513",
+    description: "湖北烟草 · 楼阁棕金",
+    imgTransparentRatio: 0.56,
+    imgBodyWidthRatio: 0.58,
   },
   {
-    id: 'huangjinye',
-    name: '黄金叶',
-    svgPath: '/cigarettes/huangjinye.svg',
-    filterColor: '#CD853F',
-    bodyColor: '#FFFFF0',
-    bandColor: '#DAA520',
-    bandText: '黄金叶',
-    bandTextColor: '#4A3000',
-    description: '河南烟草 · 金色典范',
+    id: "yunya",
+    name: "云烟",
+    yanheImg: yunyaYanhe,
+    yanzuiImg: yunyaYanzui,
+    bandColor: "#2E5A88",
+    description: "云南烟草 · 云岭蓝",
+    imgTransparentRatio: 0.56,
+    imgBodyWidthRatio: 0.54,
   },
   {
-    id: 'nanjing',
-    name: '南京',
-    svgPath: '/cigarettes/nanjing.svg',
-    filterColor: '#8B6914',
-    bodyColor: '#F5F5F0',
-    bandColor: '#2F4F4F',
-    bandText: '南京',
-    bandTextColor: '#FFD700',
-    description: '南京烟草 · 墨绿沉稳',
+    id: "hongtashan",
+    name: "红塔山",
+    yanheImg: hongtashanYanhe,
+    yanzuiImg: hongtashanYanzui,
+    bandColor: "#C0392B",
+    description: "云南烟草 · 红山经典",
+    imgTransparentRatio: 0.62,
+    imgBodyWidthRatio: 0.56,
   },
   {
-    id: 'huanghelu',
-    name: '黄鹤楼',
-    svgPath: '/cigarettes/huanghelu.svg',
-    filterColor: '#B8860B',
-    bodyColor: '#FFFEF8',
-    bandColor: '#8B4513',
-    bandText: '黄鹤楼',
-    bandTextColor: '#FFD700',
-    description: '湖北烟草 · 楼阁棕金',
+    id: "chunjing",
+    name: "纯境",
+    yanheImg: chunjingYanhe,
+    yanzuiImg: chunjingYanzui,
+    bandColor: "#2F6B3A",
+    description: "云南烟草 · 清雅纯境",
+    imgTransparentRatio: 0.68,
+    imgBodyWidthRatio: 0.24,
   },
-]
+];
