@@ -122,6 +122,7 @@ export function SmokeEngine({ active, originX, originY }: Props) {
     return () => {
       cancelAnimationFrame(animId)
       window.removeEventListener('resize', handleResize)
+      smokeTexture.dispose()
       renderer.dispose()
     }
   }, []) // 只在挂载时初始化，通过 ref 读取最新值

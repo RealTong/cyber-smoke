@@ -12,10 +12,10 @@ function App() {
   const { state, startSmoking, stopSmoking, flickAsh } = useSmoking()
   const { startSound, stopSound } = useSmokingSound()
   const cigaretteRef = useRef<HTMLDivElement>(null)
-  const [emberPos, setEmberPos] = useState({
-    x: window.innerWidth / 2 - 150,
+  const [emberPos, setEmberPos] = useState(() => ({
+    x: window.innerWidth / 2,
     y: window.innerHeight / 2,
-  })
+  }))
 
   const handlePointerDown = useCallback(() => {
     startSmoking()
